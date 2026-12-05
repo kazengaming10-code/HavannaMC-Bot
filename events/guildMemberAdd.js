@@ -6,48 +6,32 @@ module.exports = async (client, member) => {
   const settings = client.conf.Welcome_System;
   const channel = client.channels.cache.get(settings.Channel);
 
-  if (!settings.Enabled) return;
+  if (!settings.Enabled || !channel) return;
 
-  let nwcCh = client.channels.cache.get(
-    client.conf.Settings.Newcomers_Channel || client.conf.Settings.Newcommers_Channel
-  );
-  if (nwcCh) {
-    nwcCh
-      .send({
-        content: `👋 ${member.user.toString()} please accept the rules to proceed.`,
-      })
-      .then(async (msg) => {
-        await db.set(`newcomers_${member.guild.id}_${member.id}`, {
-          msg: msg.id,
-        });
-      })
-      .catch(() => {});
-  }
+  if (settings.Type === "embed") {
+    const serverIp = client.conf.Settings.Server_IP || "havannamc.com";
 
-  if (!channel && settings.Type !== "dm") return;
-
-  if (settings.Type == "embed") {
     const embed = new EmbedBuilder()
-      .setColor(client.conf.Settings.Embed_Color || "#FFD700")
-      .setTitle(`Welcome to ${member.guild.name}!`)
+      .setColor(client.conf.Settings.Embed_Color || "#FFC0CB")
+      .setTitle("🌴 Welcome to HavannaMC!")
       .setDescription(
-        `Welcome ${member} to the server, you are our **${member.guild.memberCount}** member!`
+        `${member}\n\nWelcome to **HavannaMC** 🌴\nYou are our **#${member.guild.memberCount}** member!\n\n**Server IP:** \`${serverIp}\``
       )
       .setThumbnail(member.user.displayAvatarURL({ dynamic: true }))
       .setTimestamp();
 
     channel
-      .send({ embeds: [embed] })
+      .send({ content: `${member}`, embeds: [embed] })
       .then(async (msg) => {
         await db.set(`wlcmEmbed_${member.guild.id}_${member.id}`, {
           msg: msg.id,
         });
       })
       .catch(() => {});
-  } else if (settings.Type == "message") {
+  } else if (settings.Type === "message") {
     channel
       .send(
-        `Welcome ${member} to the server, You are our ${member.guild.memberCount} member!`
+        `🌴 ${member} — Welcome to **HavannaMC** (#${member.guild.memberCount})! IP: \`havannamc.com\``
       )
       .then(async (msg) => {
         await db.set(`wlcmEmbed_${member.guild.id}_${member.id}`, {
@@ -55,10 +39,10 @@ module.exports = async (client, member) => {
         });
       })
       .catch(() => {});
-  } else if (settings.Type == "dm") {
+  } else if (settings.Type === "dm") {
     member.user
       .send(
-        `Welcome ${member} to the server, You are our ${member.guild.memberCount} member!`
+        `🌴 Welcome to **HavannaMC**! IP: \`havannamc.com\``
       )
       .catch(() => {});
   }
