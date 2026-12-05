@@ -1,97 +1,38 @@
 # ============================================================
 #                Divine Realms - Discord.js Bot
 # ============================================================
-#
-#   [?] If you need any help, please join our discord server
-#      https://discord.gg/DkTfSQe or open an Issue on our
-#     project page https://github.com/DivineRealms/dr-bot.
-#
-#    [!] Please make sure to review all the options in this
-#          configuration file before asking for help.
-#
-# ============================================================
 
-# ============================================================
-# General settings for the bot.
-# ============================================================
 Settings:
-  # As our bot is selfhost only, specify your bot's token.
   Token: "MTU3ODg0NjM4MjUwNzMwMjkzMw.G3SZ3W.K-B4DkQiG1l1KLKL1BQTIuVh5JQImfx3Y-XKiQ"
-
-  # Prefix used for commands.
-  # Example: .help
   Prefix: "."
-
-  # Whether you can use commands when mentioning the bot.
-  # Example: @BotName help
   Mention_Prefix: true
-
-  # Whether to Enable Express Server
   Server: false
-
-  # Port for the Server
   Port: 7070
 
-  # Self explanatory, activity of the bot.
   Bot_Activity:
-    # Strings that display in the bot's activity.
-    #
-    # Example for multiple activities:
-    # Activities:
-    #   - ".help"
-    #   - ".help | {count} Members"
-    #
-    # Available placeholders:
-    # 1. {count} - Displays Guild Membercount.
     Activities:
       - ".help | {count} Members"
-      # - "second activity..."
-
-    # Activity type. Please match the number of Activities with
-    # the number of Types.
-    #
-    # Available types:
-    # 1. Watching
-    # 2. Listening
-    # 3. Playing
-    # 4. Streaming
-    # 5. Competing
     Types:
       - "Watching"
-      # - "Listening"
 
-  # Color shown in the default embeds.
   Embed_Color: "#7ec0ff"
-
-  # ID of your Guild (Discord Server).
   Guild_ID: "1564570460354777159"
-
-  # ID of Channel in which to send Top Voters of Month
   Votes_LB: ""
 
-  # ID(s) of Guild (Discord Server) Owner(s).
-  # You can add multiple ones.
   Owner_Discord_ID:
     - "475564719915401218"
-    #- ""
 
-  # Key from Minecraft-MP.
   Vote_Key: ""
-
-  # Paste Key used for eval.
   Paste_Key: ""
 
-  # Channel for Announcements
   Announcement_Channel: "1564572730412761178"
   Matchday_Channel: ""
   Newcommers_Channel: "1564572553882902588"
   Server_Status_Topic_Channel: ""
 
-  # Settings regarding Football
   Football:
     Statistics_Channel: ""
 
-  # List of Reaction Roles
   Placeholder_Role: ""
   Reaction_Roles:
     - name: "category_name"
@@ -99,97 +40,59 @@ Settings:
       color: "Green"
       description: "Select one of these roles to get mentioned for different stuff."
       roles:
-        # rename to label and description
         - label: "Giveaway Mentions"
           id: "gw_mention"
           emoji: "🎁"
           placeholder: "Select this Role to get notified of new Giveaways"
           role: ""
 
-  # Whether to Save Roles when Member leaves Server
-  # and to give them back when they rejoin
   Save_Roles: true
-
-  # IP of Minecraft Server
   Server_IP: "havannamc.com"
-
-  # ID of Mute Role
   Mute_Role: "1578875644304031764"
-
-  # ID of Member Role
   Member_Role: "1564575065209839656"
 
 Automod:
-  # Role(s) that bypass command cooldown.
-  # Disabled by default. To enable just add IDs to the list.
   Bypass_Cooldown: []
-
-  # Role(s) that can use commands in every channel.
-  # Disabled by default. To enable just add IDs to the list.
   Bypass_Command: []
-
-  # ID(s) of the commands channel.
   Commands_Channel:
     - ""
-
-  # Role(s) that have access to the moderator commands.
   Moderators:
     - ""
-
-  # Role(s) to give upon joining.
   Autorole: ""
 
 Automation:
-  # Channel that displays your guild's member count.
   Member_Count:
     Enabled: false
-
-    # Voice Channel ID that will be updated with the member count.
     Channel: ""
     Message: "Members: {count}"
 
-  # Channel that display your guild's channel count.
   Channel_Count:
     Enabled: false
-
-    # Voice Channel ID that will be updated with the channel count.
     Channel: ""
     Message: "Channels: {count}"
 
-  # Channel that display your Minecraft Server's player count.
   Minecraft_Count:
     Enabled: false
-
-    # Voice Channel ID that will be updated with the channel count.
     Channel: ""
     Message: "🎮︲Playing: {count}"
 
-  # Invite link of your guild.
-  # Example: https://discord.gg/UqAm4B5
   Invite_Link: "https://discord.gg/aMcrnscSmY"
 
-  # Automated Messages
   Auto_Messages:
     Enabled: false
     Channel: ""
     List:
       - "Test Message"
 
-  # Automated Responses
   Auto_Response:
     Enabled: false
-    # List of Channels in which Auto Responses are enabled
     Channels: []
     List:
-      # Trigger: Response
       "Trigger": "Response"
 
-  # Custom boosters
   Boosts:
     Enabled: true
     Channel: "1564572553882902588"
-
-    # Image URL or {member}.
     Thumbnail: "{member}"
 
 Counting:
@@ -207,7 +110,7 @@ Leveling:
   Level_Up:
     Channel: ""
     Roles:
-      - ID: 1578876470212956341
+      - ID: "1578876470212956341"
         Level: 5
         Role: "Member+"
     Rank_Card:
@@ -217,8 +120,6 @@ Leveling:
 Colors:
   - Name: "Blurple"
     Role: ""
-  #- name: "ColorName"
-  #  role: "RoleID"
 
 Temp_Voice_Channel:
   Enabled: false
@@ -257,12 +158,6 @@ Application_System:
       Questions:
         - "#1 Question"
         - "#2 Question"
-        #- "..."
-    #- Enabled: false
-    #  Logs: ""
-    #  Name: ""
-    #  Channel: ""
-    #  Questions: []
 
 Welcome_System:
   Enabled: true
