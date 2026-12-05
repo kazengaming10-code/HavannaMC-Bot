@@ -13,14 +13,9 @@ module.exports = {
 
 module.exports.run = async (client, message, args) => {
   const drButton = new ButtonBuilder()
-    .setEmoji("<:DR:765260828714467418>")
+    .setEmoji("<:HavannaMC:1578892329681555529>")
     .setURL("https://minecraft-mp.com/server/295045/vote/")
-    .setLabel("Vote for Divine Realms")
-    .setStyle(ButtonStyle.Link);
-  const hogButton = new ButtonBuilder()
-    .setEmoji("<:hog:916427016071442442>")
-    .setURL("https://minecraft-mp.com/server/296478/vote/")
-    .setLabel("Vote for HogRealms")
+    .setLabel("Vote for HavannaMC")
     .setStyle(ButtonStyle.Link);
 
   let row = new ActionRowBuilder().addComponents([drButton, hogButton]);
@@ -30,14 +25,9 @@ module.exports.run = async (client, message, args) => {
 
 module.exports.slashRun = async (client, interaction) => {
   const drButton = new ButtonBuilder()
-    .setEmoji("<:DR:765260828714467418>")
+    .setEmoji("<:HavannaMC:1578892329681555529>")
     .setURL("https://minecraft-mp.com/server/295045/vote/")
-    .setLabel("Vote for Divine Realms")
-    .setStyle(ButtonStyle.Link);
-  const hogButton = new ButtonBuilder()
-    .setEmoji("<:hog:916427016071442442>")
-    .setURL("https://minecraft-mp.com/server/296478/vote/")
-    .setLabel("Vote for HogRealms")
+    .setLabel("Vote for HavannaMC")
     .setStyle(ButtonStyle.Link);
 
   let row = new ActionRowBuilder().addComponents([drButton, hogButton]);
