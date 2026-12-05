@@ -33,7 +33,10 @@ const client = new Client({
 });
 
 client.db = new QuickDB();
-client.conf = yaml.load(fs.readFileSync("./settings/config.yml", "utf8"));
+const confPath = fs.existsSync("./settings/config.yml")
+  ? "./settings/config.yml"
+  : "./settings/config.sample.yml";
+client.conf = yaml.load(fs.readFileSync(confPath, "utf8"));
 
 client.commands = new Enmap();
 client.slashCommands = new Enmap();
