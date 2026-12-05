@@ -15,7 +15,7 @@ module.exports = async (client, member) => {
       .setColor(client.conf.Settings.Embed_Color || "#FFC0CB")
       .setTitle("Welcome to HavannaMC!")
       .setDescription(
-        `${member}\n\nWelcome to **HavannaMC**!\nYou are our **#${member.guild.memberCount}** member!\n\n**Server IP:** \`${serverIp}\``
+        `${member}\n\nHey**!\nYou are our **#${member.guild.memberCount}** member!\n\n**Server IP:** \`${serverIp}\``
       )
       .setThumbnail(member.user.displayAvatarURL({ dynamic: true }))
       .setImage("https://cdn.discordapp.com/attachments/1578868210495656070/1578917869566169268/Gemini_Generated_Image_s9v2tcs9v2tcs9v2.jpg?ex=6b15f15a&is=6b149fda&hm=f8e89a57a78ce929f3d804123abfcaada2f9f0121eeef6896b4f59b5ae9162e6&")
