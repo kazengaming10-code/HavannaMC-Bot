@@ -210,15 +210,6 @@ Leveling:
       - ID: 1578876470212956341
         Level: 5
         Role: "Member+"
-      - ID: 1578876515289145434
-        Level: 10
-        Role: "Active Member"
-      - ID: 1578876550559043664
-        Level: 15
-        Role: "Loyal Member"
-      - ID: 1578876593391009833
-        Level: 20
-        Role: "Havanna Member"
     Rank_Card:
       Image: ""
       Color: ""
