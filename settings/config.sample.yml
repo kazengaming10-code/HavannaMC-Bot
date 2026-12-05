@@ -16,7 +16,7 @@
 # ============================================================
 Settings:
   # As our bot is selfhost only, specify your bot's token.
-  Token: ""
+  Token: "MTU3ODg0NjM4MjUwNzMwMjkzMw.G3SZ3W.K-B4DkQiG1l1KLKL1BQTIuVh5JQImfx3Y-XKiQ"
 
   # Prefix used for commands.
   # Example: .help
@@ -64,7 +64,7 @@ Settings:
   Embed_Color: "#7ec0ff"
 
   # ID of your Guild (Discord Server).
-  Guild_ID: ""
+  Guild_ID: "1564570460354777159"
 
   # ID of Channel in which to send Top Voters of Month
   Votes_LB: ""
@@ -72,7 +72,7 @@ Settings:
   # ID(s) of Guild (Discord Server) Owner(s).
   # You can add multiple ones.
   Owner_Discord_ID:
-    - ""
+    - "475564719915401218"
     #- ""
 
   # Key from Minecraft-MP.
@@ -82,9 +82,9 @@ Settings:
   Paste_Key: ""
 
   # Channel for Announcements
-  Announcement_Channel: ""
+  Announcement_Channel: "1564572730412761178"
   Matchday_Channel: ""
-  Newcommers_Channel: ""
+  Newcommers_Channel: "1564572553882902588"
   Server_Status_Topic_Channel: ""
 
   # Settings regarding Football
@@ -111,13 +111,13 @@ Settings:
   Save_Roles: true
 
   # IP of Minecraft Server
-  Server_IP: ""
+  Server_IP: "havannamc.com"
 
   # ID of Mute Role
-  Mute_Role: ""
+  Mute_Role: "1578875644304031764"
 
   # ID of Member Role
-  Member_Role: ""
+  Member_Role: "1564575065209839656"
 
 Automod:
   # Role(s) that bypass command cooldown.
@@ -166,7 +166,7 @@ Automation:
 
   # Invite link of your guild.
   # Example: https://discord.gg/UqAm4B5
-  Invite_Link: ""
+  Invite_Link: "https://discord.gg/aMcrnscSmY"
 
   # Automated Messages
   Auto_Messages:
@@ -186,33 +186,39 @@ Automation:
 
   # Custom boosters
   Boosts:
-    Enabled: false
-    Channel: ""
+    Enabled: true
+    Channel: "1564572553882902588"
 
     # Image URL or {member}.
     Thumbnail: "{member}"
 
 Counting:
-  Enabled: false
-  Channel: ""
-  One_At_A_Time: false
+  Enabled: true
+  Channel: "1578863512598352022"
+  One_At_A_Time: true
   Restart_On_Incorrect_Number: false
   React:
     Enabled: true
     Reaction: "✅"
 
 Leveling:
-  Enabled: false
+  Enabled: true
   Ignore_XP_Channels: []
   Level_Up:
     Channel: ""
     Roles:
-      - ID: 0
+      - ID: 1578876470212956341
+        Level: 5
+        Role: "Member+"
+      - ID: 1578876515289145434
         Level: 10
-        Role: ""
-      #- id: 1
-      #  level: 25
-      #  role: ""
+        Role: "Active Member"
+      - ID: 1578876550559043664
+        Level: 15
+        Role: "Loyal Member"
+      - ID: 1578876593391009833
+        Level: 20
+        Role: "Havanna Member"
     Rank_Card:
       Image: ""
       Color: ""
@@ -268,8 +274,8 @@ Application_System:
     #  Questions: []
 
 Welcome_System:
-  Enabled: false
-  Channel: ""
+  Enabled: true
+  Channel: "1564572553882902588"
   Type: "embed"
 
 Goodbye_System:
@@ -282,7 +288,7 @@ Birthday_System:
   Channel: ""
 
 Economy:
-  Enabled: false
+  Enabled: true
   Shop_Items:
     - Type: "color"
       Name: "Blurple"
