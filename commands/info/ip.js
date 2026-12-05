@@ -13,7 +13,7 @@ module.exports.run = async (client, message, args) => {
   message.reply({
     embeds: [
       client
-        .embedBuilder(client, message, "Minecraft Server IP:", "**`havannamc.com`**\n**")
+        .embedBuilder(client, message, "Minecraft Server IP:", "**`havannamc.com`**")
         .addFields({ name: "Version: **`Native 26.3`**", value: "_ _", inline: false }),
     ],
   });
@@ -23,7 +23,7 @@ module.exports.slashRun = async (client, interaction) =>
   interaction.reply({
     embeds: [
       client
-        .embedBuilder(client, interaction, "Minecraft Server IP:", "**`havannamc.com`**\n**")
+        .embedBuilder(client, interaction, "Minecraft Server IP:", "**`havannamc.com`**")
         .addFields({ name: "Version: **`Native 26.3`**", value: "_ _", inline: false }),
     ],
   });
