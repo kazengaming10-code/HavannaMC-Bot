@@ -122,18 +122,18 @@ Colors:
     Role: ""
 
 Temp_Voice_Channel:
-  Enabled: false
-  Join_Channel: ""
+  Enabled: true
+  Join_Channel: "1578865498232193134"
   Create_Under: ""
   Channel_Prefix: "🔐 "
 
 Logging:
-  Enabled: false
-  Reports: ""
-  Tickets: ""
-  Suggestions: ""
-  Errors: ""
-  Bumps: ""
+  Enabled: true
+  Reports: "1576598302806511817"
+  Tickets: "1576598302806511817"
+  Suggestions: "1576598302806511817"
+  Errors: "1576598302806511817"
+  Bumps: "1576598302806511817"
 
 Starboard:
   Enabled: false
