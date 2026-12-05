@@ -54,10 +54,8 @@ Settings:
 Automod:
   Bypass_Cooldown: []
   Bypass_Command: []
-  Commands_Channel:
-    - ""
-  Moderators:
-    - ""
+  Commands_Channel: []
+  Moderators: []
   Autorole: ""
 
 Automation:
@@ -145,8 +143,7 @@ Ticket_System:
   Enabled: false
   Category: ""
   Name: "🗒-{username}-{number}"
-  Support_Roles:
-    - ""
+  Support_Roles: []
 
 Application_System:
   Enabled: false
