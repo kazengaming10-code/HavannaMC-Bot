@@ -170,8 +170,8 @@ Goodbye_System:
   Type: "embed"
 
 Birthday_System:
-  Enabled: false
-  Channel: ""
+  Enabled: true
+  Channel: "1564572553882902588"
 
 Economy:
   Enabled: true
