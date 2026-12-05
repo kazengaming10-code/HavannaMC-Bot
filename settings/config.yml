@@ -97,7 +97,7 @@ Automation:
 
 Counting:
   Enabled: true
-  Channel: "1578863512598352022"
+  Channel: "1578909457705078955"
   One_At_A_Time: true
   Restart_On_Incorrect_Number: false
   React:
