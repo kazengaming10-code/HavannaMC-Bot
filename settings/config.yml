@@ -3,8 +3,8 @@
 # ============================================================
 
 Settings:
-  Token: "MTU3ODg0NjM4MjUwNzMwMjkzMw.G3SZ3W.K-B4DkQiG1l1KLKL1BQTIuVh5JQImfx3Y-XKiQ"
-  Prefix: "."
+  Token: ""
+  Prefix: "!"
   Mention_Prefix: true
   Server: false
   Port: 7070
