@@ -35,11 +35,12 @@ module.exports = async (client) => {
     let index = Math.floor(Math.random() * settings.Activities.length);
     client.user.setActivity(
       settings.Activities[index].replace("{count}", client.users.cache.size),
-      { type: ActivityType[settings.Types[rand]] }
+      { type: ActivityType[settings.Types[index]] }
     );
   }, 180000);
-  
+
   async function counter() {
+    if (!guild) return;
     const settings = client.conf.Automation;
 
     const memberCount = client.channels.cache.get(
@@ -56,45 +57,66 @@ module.exports = async (client) => {
 
     const mcCount = client.channels.cache.get(settings.Minecraft_Count.Channel);
 
-    if (settings.Member_Count.Enabled)
-      memberCount.setName(
-        settings.Member_Count.Message.replace("{count}", guild.memberCount)
-      );
+    if (settings.Member_Count.Enabled && memberCount) {
+      await memberCount
+        .setName(
+          settings.Member_Count.Message.replace("{count}", guild.memberCount)
+        )
+        .catch(() => {});
+    }
 
     let serverStatus = await fetch(
       `https://api.mcsrvstat.us/3/${client.conf.Settings.Server_IP}`
-    ).then(async (res) => await res.json());
+    )
+      .then(async (res) => await res.json())
+      .catch(() => ({ online: false }));
 
-    if(topicStats)
-      topicStats.setTopic(serverStatus.online ? `${serverStatus.players.online}/${serverStatus.players.max} igrača online | Server online` : "Server je offline");
-
-    if (settings.Minecraft_Count.Enabled) {
-      if (serverStatus.online)
-        mcCount.setName(
-          settings.Minecraft_Count.Message.replace(
-            "{count}",
-            serverStatus.players.online
-          ).replace("{countMax}", serverStatus.players.max)
-        );
-      else
-        mcCount.setName(
-          settings.Minecraft_Count.Message.replace("{count}", "Offline")
-        );
+    if (topicStats) {
+      await topicStats
+        .setTopic(
+          serverStatus.online && serverStatus.players
+            ? `${serverStatus.players.online}/${serverStatus.players.max} igrača online | Server online`
+            : "Server je offline"
+        )
+        .catch(() => {});
     }
 
+    if (settings.Minecraft_Count.Enabled && mcCount) {
+      if (serverStatus.online && serverStatus.players) {
+        await mcCount
+          .setName(
+            settings.Minecraft_Count.Message.replace(
+              "{count}",
+              serverStatus.players.online
+            ).replace("{countMax}", serverStatus.players.max)
+          )
+          .catch(() => {});
+      } else {
+        await mcCount
+          .setName(
+            settings.Minecraft_Count.Message.replace("{count}", "Offline")
+          )
+          .catch(() => {});
+      }
+    }
 
-    if (settings.Channel_Count.Enabled)
-      channelCount.setName(
-        settings.Channel_Count.Message.replace(
-          "{count}",
-          guild.channels.cache.size
+    if (settings.Channel_Count.Enabled && channelCount) {
+      await channelCount
+        .setName(
+          settings.Channel_Count.Message.replace(
+            "{count}",
+            guild.channels.cache.size
+          )
         )
-      );
+        .catch(() => {});
+    }
   }
 
-  const crashGame = (await db.all()).filter((x) => x.id.startsWith("crashRunning_"));
-  if(crashGame.length > 0) {
-    for(const game of crashGame) {
+  const crashGame = (await db.all()).filter((x) =>
+    x.id.startsWith("crashRunning_")
+  );
+  if (crashGame.length > 0) {
+    for (const game of crashGame) {
       await db.delete(game.id);
     }
   }
@@ -151,33 +173,6 @@ module.exports = async (client) => {
 
   bumpReminder.bump(client);
 
-  let voteCron = new cron.CronJob(
-    "0 0 13,21 * * *",
-    () => {
-      let generalCh = client.channels.cache.get("512274978754920463");
-      const voteRow = new ActionRowBuilder().addComponents(
-        new ButtonBuilder()
-          .setEmoji("<:DR:765260828714467418>")
-          .setURL(`https://minecraft-mp.com/server/295045/vote/`)
-          .setLabel("Divine Realms")
-          .setStyle(ButtonStyle.Link),
-        new ButtonBuilder()
-          .setEmoji("<:hog:916427016071442442>")
-          .setURL(`https://minecraft-mp.com/server/296478/vote/`)
-          .setLabel("HogRealms")
-          .setStyle(ButtonStyle.Link)
-      );
-      if (generalCh)
-        generalCh.send({
-          content: "<@&1038908503865168037> Dnevni podsetnik da glasate!",
-          components: [voteRow],
-        });
-    },
-    { timezone: "Europe/Belgrade" }
-  );
-
-  voteCron.start();
-
   let newDate = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
 
   let voteMonthEnd = new cron.CronJob(
@@ -216,9 +211,13 @@ module.exports = async (client) => {
       );
       if (lbChannel) lbChannel.send({ embeds: [votesEmbed] });
 
-      if(newDate == 1 || [31, 30, 29, 28].includes(newDate)) {
+      if (newDate == 1 || [31, 30, 29, 28].includes(newDate)) {
         let currentDate = new Date();
-        newDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).getDate();
+        newDate = new Date(
+          currentDate.getFullYear(),
+          currentDate.getMonth() + 1,
+          0
+        ).getDate();
 
         voteMonthEnd.setTime(newDate);
         voteMonthEnd.start();
