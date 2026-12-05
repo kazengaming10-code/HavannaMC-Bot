@@ -54,7 +54,7 @@ Settings:
 Automod:
   Bypass_Cooldown: []
   Bypass_Command: []
-  Commands_Channel: []
+  Commands_Channel: [1578903695855325377]
   Moderators: []
   Autorole: ""
 
