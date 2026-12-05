@@ -4,8 +4,8 @@
 
 Settings:
   Token: ""
-  Prefix: "!"
-  Mention_Prefix: true
+  Prefix: "."
+  Mention_Prefix: false
   Server: false
   Port: 7070
 
@@ -15,7 +15,7 @@ Settings:
     Types:
       - "Watching"
 
-  Embed_Color: "#7ec0ff"
+  Embed_Color: "#FFD700"
   Guild_ID: "1564570460354777159"
   Votes_LB: ""
 
@@ -62,8 +62,8 @@ Automod:
 
 Automation:
   Member_Count:
-    Enabled: false
-    Channel: ""
+    Enabled: true
+    Channel: "1578889922360901702"
     Message: "Members: {count}"
 
   Channel_Count:
@@ -72,8 +72,8 @@ Automation:
     Message: "Channels: {count}"
 
   Minecraft_Count:
-    Enabled: false
-    Channel: ""
+    Enabled: true
+    Channel: "1578889798494454001"
     Message: "🎮︲Playing: {count}"
 
   Invite_Link: "https://discord.gg/aMcrnscSmY"
