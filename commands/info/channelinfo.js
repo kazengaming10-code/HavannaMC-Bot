@@ -31,25 +31,25 @@ module.exports.run = async (client, message, args) => {
         .addFields([
           {
             name: "Information",
-            value: `<:ArrowRightGray:813815804768026705>Channel Name: ${channel.name} 
-<:ArrowRightGray:813815804768026705>Channel ID: **${channel.id}**
-<:ArrowRightGray:813815804768026705>Channel Type: **${channel.type}**
-<:ArrowRightGray:813815804768026705>NSFW: **\`${channel.nsfw}\`**`,
+            value: `<:ArrowRightGray:1578883543591948299>Channel Name: ${channel.name} 
+<:ArrowRightGray:1578883543591948299>Channel ID: **${channel.id}**
+<:ArrowRightGray:1578883543591948299>Channel Type: **${channel.type}**
+<:ArrowRightGray:1578883543591948299>NSFW: **\`${channel.nsfw}\`**`,
             inline: false,
           },
           {
             name: "More Informations:",
-            value: `<:ArrowRightGray:813815804768026705>Position: **${
+            value: `<:ArrowRightGray:1578883543591948299>Position: **${
               channel.position
             }**
-<:ArrowRightGray:813815804768026705>Last Message ID: **${
+<:ArrowRightGray:1578883543591948299>Last Message ID: **${
               channel.lastMessageID ||
               (await channel.messages.fetch({ limit: 1 })).first().id
             }**
-<:ArrowRightGray:813815804768026705>Topic: **${
+<:ArrowRightGray:1578883543591948299>Topic: **${
               channel.topic || "No Topic Set!"
             }** 
-<:ArrowRightGray:813815804768026705>Last Message Pinned: <t:${
+<:ArrowRightGray:1578883543591948299>Last Message Pinned: <t:${
               Math.round(channel.lastPinTimestamp / 1000) || "none"
             }:R>`,
             inline: false,
@@ -70,25 +70,25 @@ module.exports.slashRun = async (client, interaction) => {
         .addFields([
           {
             name: "Information",
-            value: `<:ArrowRightGray:813815804768026705>Channel Name: ${channel.name} 
-<:ArrowRightGray:813815804768026705>Channel ID: **${channel.id}**
-<:ArrowRightGray:813815804768026705>Channel Type: **${channel.type}**
-<:ArrowRightGray:813815804768026705>NSFW: **\`${channel.nsfw}\`**`,
+            value: `<:ArrowRightGray:1578883543591948299>Channel Name: ${channel.name} 
+<:ArrowRightGray:1578883543591948299>Channel ID: **${channel.id}**
+<:ArrowRightGray:1578883543591948299>Channel Type: **${channel.type}**
+<:ArrowRightGray:1578883543591948299>NSFW: **\`${channel.nsfw}\`**`,
             inline: false,
           },
           {
             name: "More Informations:",
-            value: `<:ArrowRightGray:813815804768026705>Position: **${
+            value: `<:ArrowRightGray:1578883543591948299>Position: **${
               channel.position
             }**
-<:ArrowRightGray:813815804768026705>Last Message ID: **${
+<:ArrowRightGray:1578883543591948299>Last Message ID: **${
               channel.lastMessageID ||
               (await channel.messages.fetch({ limit: 1 })).first().id
             }**
-<:ArrowRightGray:813815804768026705>Topic: **${
+<:ArrowRightGray:1578883543591948299>Topic: **${
               channel.topic || "No Topic Set!"
             }** 
-<:ArrowRightGray:813815804768026705>Last Message Pinned: <t:${
+<:ArrowRightGray:1578883543591948299>Last Message Pinned: <t:${
               Math.round(channel.lastPinTimestamp / 1000) || "none"
             }:R>`,
             inline: false,
