@@ -62,7 +62,7 @@ module.exports.run = async (client, message, args) => {
       },
     ];
 
-    let format = `<:ArrowRightGray:813815804768026705>\`[EMOJI]\` **[LABEL]**`,
+    let format = `<:ArrowRightGray:1578883543591948299>\`[EMOJI]\` **[LABEL]**`,
       categories = menus.map((m) =>
         format.replace("[EMOJI]", m.emoji).replace("[LABEL]", m.label)
       );
@@ -128,11 +128,11 @@ module.exports.run = async (client, message, args) => {
             client,
             message,
             "Command Help",
-            `<:ArrowRightGray:813815804768026705>Name: **${args[0].toLowerCase()}**
-<:ArrowRightGray:813815804768026705>Aliases: **${
+            `<:ArrowRightGray:1578883543591948299>Name: **${args[0].toLowerCase()}**
+<:ArrowRightGray:1578883543591948299>Aliases: **${
               command.aliases.map((s) => `\`${s}\``).join(", ") || "none"
             }**
-<:ArrowRightGray:813815804768026705>Usage: **\`${client.conf.Settings.Prefix}${
+<:ArrowRightGray:1578883543591948299>Usage: **\`${client.conf.Settings.Prefix}${
               command.usage
             }\`**`,
             "#7bc2cc"
@@ -185,7 +185,7 @@ module.exports.slashRun = async (client, interaction) => {
       },
     ];
 
-    let format = `<:ArrowRightGray:813815804768026705>\`[EMOJI]\` **[LABEL]**`,
+    let format = `<:ArrowRightGray:1578883543591948299>\`[EMOJI]\` **[LABEL]**`,
       categories = menus.map((m) =>
         format.replace("[EMOJI]", m.emoji).replace("[LABEL]", m.label)
       );
@@ -251,11 +251,11 @@ module.exports.slashRun = async (client, interaction) => {
             client,
             interaction,
             "Command Help",
-            `<:ArrowRightGray:813815804768026705>Name: **${cmd}**
-<:ArrowRightGray:813815804768026705>Aliases: **${
+            `<:ArrowRightGray:1578883543591948299>Name: **${cmd}**
+<:ArrowRightGray:1578883543591948299>Aliases: **${
               command.aliases.map((s) => `\`${s}\``).join(", ") || "none"
             }**
-<:ArrowRightGray:813815804768026705>Usage: **\`${interaction.px}${
+<:ArrowRightGray:1578883543591948299>Usage: **\`${interaction.px}${
               command.usage
             }\`**`,
             "#7bc2cc"
