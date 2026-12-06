@@ -1,6 +1,13 @@
 const { QuickDB } = require("quick.db");
 const db = new QuickDB();
 
+// Pomoćna funkcija za računanje potrebnog XP-a (MORA biti ista kao u /rank komandi!)
+const getXpNeeded = (level) => {
+  // Ako želiš da za Level 1 treba 300 XP, koristi npr.:
+  return level * 300; 
+  // Tvoja stara formula je bila: (level + 1) * 2 * 250 + 250 (što daje 1250 za Level 1)
+};
+
 const manageLeveling = async (client, message) => {
   if (!message || message.author.bot || !message.guild) return;
 
@@ -24,37 +31,22 @@ const manageLeveling = async (client, message) => {
   const xpKey = `xp_${message.guild.id}_${message.author.id}`;
   const levelKey = `level_${message.guild.id}_${message.author.id}`;
 
-  const xp = (await db.get(xpKey)) || 0;
-  const level = parseInt((await db.get(levelKey)) || 1, 10);
+  let xp = (await db.get(xpKey)) || 0;
+  let level = parseInt((await db.get(levelKey)) || 1, 10);
   const xpGive = Math.floor(Math.random() * (70 - 35 + 1) + 35);
 
-  const nextLevel = level + 1;
-  const xpNeeded = nextLevel * 2 * 250 + 250;
-  const totalXp = xp + xpGive;
+  xp += xpGive;
+  let leveledUp = false;
 
-  if (totalXp >= xpNeeded) {
-    const newXp = Math.max(0, totalXp - xpNeeded);
-    await db.set(xpKey, newXp);
-    await db.set(levelKey, nextLevel);
-
-    const embed = client.embedBuilder(
-      client,
-      message,
-      `${message.author.username} has just reached Level ${nextLevel}!`,
-      "",
-      "#b7e445"
-    );
-
-    const targetChannel =
-      (levelSettings.Level_Up?.Channel &&
-        message.guild.channels.cache.get(levelSettings.Level_Up.Channel)) ||
-      message.channel;
-
-    await targetChannel.send({ embeds: [embed] }).catch(() => {});
+  // WHILE petlja rješava situaciju kada igrač ima višak XP-a za više levela
+  while (xp >= getXpNeeded(level)) {
+    xp -= getXpNeeded(level);
+    level += 1;
+    leveledUp = true;
 
     const rolesList = levelSettings.Level_Up?.Roles || [];
     const rewardIndex = rolesList.findIndex(
-      (r) => parseInt(r.Level, 10) === nextLevel
+      (r) => parseInt(r.Level, 10) === level
     );
 
     if (rewardIndex !== -1 && message.member) {
@@ -71,8 +63,26 @@ const manageLeveling = async (client, message) => {
         }
       }
     }
-  } else {
-    await db.add(xpKey, xpGive);
+  }
+
+  await db.set(xpKey, xp);
+  await db.set(levelKey, level);
+
+  if (leveledUp) {
+    const embed = client.embedBuilder(
+      client,
+      message,
+      `${message.author.username} has just reached Level ${level}!`,
+      "",
+      "#b7e445"
+    );
+
+    const targetChannel =
+      (levelSettings.Level_Up?.Channel &&
+        message.guild.channels.cache.get(levelSettings.Level_Up.Channel)) ||
+      message.channel;
+
+    await targetChannel.send({ embeds: [embed] }).catch(() => {});
   }
 };
 
