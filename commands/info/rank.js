@@ -29,7 +29,7 @@ module.exports.run = async (client, message, args) => {
 
   let level = (await db.get(`level_${message.guild.id}_${user.id}`)) || 1;
   let xp = (await db.get(`xp_${message.guild.id}_${user.id}`)) || 1;
-  let xpNeeded = (parseInt(level) + 1) * 2 * 250 + 250;
+  let xpNeeded = (parseInt(level) + 1) * 150;
   let every = (await db.all())
     .filter((i) => i.id.startsWith(`level_${message.guild.id}_`))
     .sort((a, b) => b.value - a.value);
@@ -62,7 +62,7 @@ module.exports.slashRun = async (client, interaction) => {
 
   let level = (await db.get(`level_${interaction.guild.id}_${user.id}`)) || 1;
   let xp = (await db.get(`xp_${interaction.guild.id}_${user.id}`)) || 1;
-  let xpNeeded = (parseInt(level) + 1) * 2 * 250 + 250;
+  let xpNeeded = (parseInt(level) + 1) * 150;
   let every = (await db.all())
     .filter((i) => i.id.startsWith(`level_${interaction.guild.id}_`))
     .sort((a, b) => b.value - a.value);
