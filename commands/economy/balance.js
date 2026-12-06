@@ -35,9 +35,9 @@ module.exports.run = async (client, message, args) => {
         .embedBuilder(client, message, "", "", "#47a047")
         .addFields({ 
           name: user.username + "'s Balance", 
-          value: `<:ArrowRightGray:813815804768026705> Bank: **$${bank}**
-<:ArrowRightGray:813815804768026705> Balance: **$${balance}**
-<:ArrowRightGray:813815804768026705> Total: **$${balance + bank}**`, 
+          value: `<:ArrowRightGray:1578883543591948299> Bank: **$${bank}**
+<:ArrowRightGray:1578883543591948299> Balance: **$${balance}**
+<:ArrowRightGray:1578883543591948299> Total: **$${balance + bank}**`, 
           inline: false 
         }),
     ],
@@ -55,9 +55,9 @@ module.exports.slashRun = async (client, interaction) => {
         .embedBuilder(client, interaction, "", "", "#47a047")
         .addFields({ 
           name: user.username + "'s Balance",
-          value: `<:ArrowRightGray:813815804768026705> Bank: **$${bank}**
-<:ArrowRightGray:813815804768026705> Balance: **$${balance}**
-<:ArrowRightGray:813815804768026705> Total: **$${balance + bank}**`,
+          value: `<:ArrowRightGray:1578883543591948299> Bank: **$${bank}**
+<:ArrowRightGray:1578883543591948299> Balance: **$${balance}**
+<:ArrowRightGray:1578883543591948299> Total: **$${balance + bank}**`,
           inline: false
         }),
     ],
