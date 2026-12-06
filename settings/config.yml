@@ -142,9 +142,9 @@ Starboard:
 
 Ticket_System:
   Enabled: true
-  Category: "1578929267570507886"
+  Category: "1564570776311431188"
   Name: "🗒-{username}-{number}"
-  Support_Roles: [1564574599122002010]
+  Support_Roles: []
 
 Application_System:
   Enabled: false
