@@ -3,17 +3,46 @@ const db = new QuickDB();
 
 const bump = (client) => {
   setInterval(async () => {
-    let time = await db.get(`serverBump_${client.conf.Settings.Guild_ID}`);
-    let last = await db.get(`lastBump_${client.conf.Settings.Guild_ID}`);
-    if (time && Date.now() > time) {
-      let bumpChannel = client.channels.cache.get(client.conf.Logging.Bumps);
-      let embed = client
-        .embedBuilder(client, null, "Server can be bumped again, use /bump", "", "#1cc0f9");
+    try {
+      const guildId = client.conf?.Settings?.Guild_ID;
+      const channelId = client.conf?.Logging?.Bumps;
+      if (!guildId || !channelId) return;
 
-      await db.delete(`serverBump_${client.conf.Settings.Guild_ID}`);
-      if (bumpChannel)
-        bumpChannel.send({ content: `<@!${last}>`, embeds: [embed] });
-      await db.delete(`lastBump_${client.conf.Settings.Guild_ID}`);
+      const timeKey = `serverBump_${guildId}`;
+      const lastKey = `lastBump_${guildId}`;
+
+      const time = await db.get(timeKey);
+      if (!time || Date.now() <= Number(time)) return;
+
+      const last = await db.get(lastKey);
+
+      const bumpChannel =
+        client.channels.cache.get(channelId) ||
+        (await client.channels.fetch(channelId).catch(() => null));
+
+      if (bumpChannel) {
+        const embed = client.embedBuilder(
+          client,
+          null,
+          "Server can be bumped again, use /bump",
+          "",
+          "#1cc0f9"
+        );
+
+        const payload = { embeds: [embed] };
+        if (last) {
+          payload.content = `<@${last}>`;
+        }
+
+        await bumpChannel.send(payload).catch(() => {});
+      }
+
+      await db.delete(timeKey);
+      if (last) {
+        await db.delete(lastKey);
+      }
+    } catch (err) {
+      console.error("Bump reminder error:", err);
     }
   }, 30000);
 };
