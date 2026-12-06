@@ -178,8 +178,8 @@ Welcome_System:
   Type: "embed"
 
 Goodbye_System:
-  Enabled: false
-  Channel: ""
+  Enabled: true
+  Channel: "1576598302806511817"
   Type: "embed"
 
 Birthday_System:
