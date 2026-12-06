@@ -26,7 +26,7 @@ function formatUptime(ms) {
 
 function buildBotEmbed(client, target, prefix) {
   const arrow = "<:ArrowRightGray:1578883543591948299>";
-  const creator = "<@NEONSH_ID>"; // Zamijeni NEONSH_ID sa pravim Discord ID-jem od neonsh
+  const creator = "<@237171563760320514>";
   const editor = "<@475564719915401218>";
 
   const guildCount = client.guilds?.cache?.size ?? 0;
@@ -34,7 +34,8 @@ function buildBotEmbed(client, target, prefix) {
     client.guilds?.cache?.reduce((acc, g) => acc + (g.memberCount || 0), 0) ??
     client.users?.cache?.size ??
     0;
-  const commandCount = client.commands?.size ?? [...(client.commands?.values() || [])].length;
+  const commandCount =
+    client.commands?.size ?? [...(client.commands?.values() || [])].length;
   const ping = Math.round(client.ws?.ping ?? 0);
   const uptime = formatUptime(client.uptime);
 
