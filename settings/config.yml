@@ -141,10 +141,10 @@ Starboard:
   Emoji: "⭐"
 
 Ticket_System:
-  Enabled: false
-  Category: ""
+  Enabled: true
+  Category: "1578929267570507886"
   Name: "🗒-{username}-{number}"
-  Support_Roles: []
+  Support_Roles: [1564574599122002010]
 
 Application_System:
   Enabled: false
