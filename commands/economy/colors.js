@@ -73,7 +73,7 @@ module.exports.run = async (client, message, args) => {
       embeds: [
         client
           .embedBuilder(client, message, `You have ${colors.length} colors available`,
-            `<:ArrowRightGray:813815804768026705> **\`${colors.join(
+            `<:ArrowRightGray:1578883543591948299> **\`${colors.join(
               "`, `"
             )}\`**.`,
             "#60b8ff"
@@ -171,7 +171,7 @@ module.exports.slashRun = async (client, interaction) => {
       embeds: [
         client
           .embedBuilder(client, interaction, `You have ${colors.length} colors available`,
-            `<:ArrowRightGray:813815804768026705> **\`${colors.join(
+            `<:ArrowRightGray:1578883543591948299> **\`${colors.join(
               "`, `"
             )}\`**.`,
             "#60b8ff"
