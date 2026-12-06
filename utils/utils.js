@@ -24,7 +24,7 @@ function commandsList(client, message, category) {
 
   commands.forEach(
     (c) =>
-      (content += `<:ArrowRightGray:813815804768026705>\`${client.conf.Settings.Prefix}${c.name}\`︲${c.description}\n`)
+      (content += `<:ArrowRightGray:1578883543591948299>\`${client.conf.Settings.Prefix}${c.name}\`︲${c.description}\n`)
   );
 
   return content;
@@ -91,8 +91,7 @@ async function lbMoney(client, message) {
   }
 
   data = data.sort((a, b) => b.money - a.money);
-  data = data.slice(0, `-${data.length - 10}`);
-  data = data.sort((a, b) => b.money - a.money);
+  data = data.slice(0, 10);
 
   for (let i = 0; i < data.length; i++) {
     content += `\`${i + 1}.\` <@!${data[i].user}>︲$${data[i].money}\n`
