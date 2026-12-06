@@ -3,9 +3,7 @@ const db = new QuickDB();
 
 // Pomoćna funkcija za računanje potrebnog XP-a (MORA biti ista kao u /rank komandi!)
 const getXpNeeded = (level) => {
-  // Ako želiš da za Level 1 treba 300 XP, koristi npr.:
-  return level * 300; 
-  // Tvoja stara formula je bila: (level + 1) * 2 * 250 + 250 (što daje 1250 za Level 1)
+  return level * 300;
 };
 
 const manageLeveling = async (client, message) => {
@@ -26,7 +24,7 @@ const manageLeveling = async (client, message) => {
   client.talkedRecently.add(message.author.id);
   setTimeout(() => {
     client.talkedRecently.delete(message.author.id);
-  }, 35000);
+  }, 5000); // Pauza od 5 sekundi
 
   const xpKey = `xp_${message.guild.id}_${message.author.id}`;
   const levelKey = `level_${message.guild.id}_${message.author.id}`;
@@ -38,7 +36,6 @@ const manageLeveling = async (client, message) => {
   xp += xpGive;
   let leveledUp = false;
 
-  // WHILE petlja rješava situaciju kada igrač ima višak XP-a za više levela
   while (xp >= getXpNeeded(level)) {
     xp -= getXpNeeded(level);
     level += 1;
