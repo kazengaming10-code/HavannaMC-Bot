@@ -123,7 +123,7 @@ Colors:
 Temp_Voice_Channel:
   Enabled: true
   Join_Channel: "1578865498232193134"
-  Create_Under: ""
+  Create_Under: "1564571871536611449"
   Channel_Prefix: "🔐 "
 
 Logging:
