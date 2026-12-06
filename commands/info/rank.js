@@ -45,9 +45,9 @@ module.exports.run = async (client, message, args) => {
           client,
           message,
           user.username + "'s Rank",
-          `<:ArrowRightGray:813815804768026705>Rank: **${rank}.**
-<:ArrowRightGray:813815804768026705>Level: **${level}**
-<:ArrowRightGray:813815804768026705>XP: **${xp}/${xpNeeded}**`
+          `<:ArrowRightGray:1578883543591948299>Rank: **${rank}.**
+<:ArrowRightGray:1578883543591948299>Level: **${level}**
+<:ArrowRightGray:1578883543591948299>XP: **${xp}/${xpNeeded}**`
             .replace("1.", "🥇")
             .replace("2.", "🥈")
             .replace("3.", "🥉"),
@@ -78,9 +78,9 @@ module.exports.slashRun = async (client, interaction) => {
           client,
           interaction,
           user.username + "'s Rank",
-          `<:ArrowRightGray:813815804768026705>Rank: **${rank}.**
-<:ArrowRightGray:813815804768026705>Level: **${level}**
-<:ArrowRightGray:813815804768026705>XP: **${xp}/${xpNeeded}**`
+          `<:ArrowRightGray:1578883543591948299>Rank: **${rank}.**
+<:ArrowRightGray:1578883543591948299>Level: **${level}**
+<:ArrowRightGray:1578883543591948299>XP: **${xp}/${xpNeeded}**`
             .replace("1.", "🥇")
             .replace("2.", "🥈")
             .replace("3.", "🥉"),
