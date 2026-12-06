@@ -36,7 +36,7 @@ module.exports = async (client, member) => {
         },
         {
           name: "🎮 Verzija",
-          value: "`1.8 - 1.21+`", // Prilagodi verzijama tvog servera
+          value: "`26.3 Native`", // Prilagodi verzijama tvog servera
           inline: true,
         }
       )
