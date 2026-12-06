@@ -2,58 +2,77 @@ const { QuickDB } = require("quick.db");
 const db = new QuickDB();
 
 const manageLeveling = async (client, message) => {
-  const levelSettings = client.conf.Leveling;
-  if (!client.talkedRecently.has(message.author.id)) {
-    client.talkedRecently.add(message.author.id);
-    setTimeout(() => {
-      client.talkedRecently.delete(message.author.id);
-    }, 35000);
+  if (!message || message.author.bot || !message.guild) return;
 
-    const xp =
-      (await db.get(`xp_${message.guild.id}_${message.author.id}`)) || 0;
-    const level =
-      (await db.get(`level_${message.guild.id}_${message.author.id}`)) || 1;
-    const xpGive = Math.floor(Math.random() * (70 - 35 + 1) + 35);
+  const levelSettings = client.conf?.Leveling;
+  if (!levelSettings || levelSettings.Enabled === false) return;
 
-    const nextLevel = parseInt(level) + 1;
-    const xpNeeded = nextLevel * 2 * 250 + 250;
-    // const xpChannel = client.channels.cache.get(levelSettings.Level_Up.Channel);
+  const ignoredChannels = levelSettings.Ignore_XP_Channels || [];
+  if (ignoredChannels.includes(message.channel.id)) return;
 
-    if (xp + xpGive >= xpNeeded) {
-      const embed = client
-        .embedBuilder(client, "", `${message.author.username} has just reached Level ${
-            level + 1
-          }!`, "", "#b7e445");
+  if (!client.talkedRecently) {
+    client.talkedRecently = new Set();
+  }
 
-      message.channel.send({ embeds: [embed] });
+  if (client.talkedRecently.has(message.author.id)) return;
 
-      if (xp + xpGive > xpNeeded) {
-        await db.set(
-          `xp_${message.guild.id}_${message.author.id}`,
-          xp - (xpNeeded - xpGive)
-        );
-        await db.add(`level_${message.guild.id}_${message.author.id}`, 1);
-      } else {
-        await db.set(`xp_${message.guild.id}_${message.author.id}`, 0);
-        await db.add(`level_${message.guild.id}_${message.author.id}`, 1);
+  client.talkedRecently.add(message.author.id);
+  setTimeout(() => {
+    client.talkedRecently.delete(message.author.id);
+  }, 35000);
+
+  const xpKey = `xp_${message.guild.id}_${message.author.id}`;
+  const levelKey = `level_${message.guild.id}_${message.author.id}`;
+
+  const xp = (await db.get(xpKey)) || 0;
+  const level = parseInt((await db.get(levelKey)) || 1, 10);
+  const xpGive = Math.floor(Math.random() * (70 - 35 + 1) + 35);
+
+  const nextLevel = level + 1;
+  const xpNeeded = nextLevel * 2 * 250 + 250;
+  const totalXp = xp + xpGive;
+
+  if (totalXp >= xpNeeded) {
+    const newXp = Math.max(0, totalXp - xpNeeded);
+    await db.set(xpKey, newXp);
+    await db.set(levelKey, nextLevel);
+
+    const embed = client.embedBuilder(
+      client,
+      message,
+      `${message.author.username} has just reached Level ${nextLevel}!`,
+      "",
+      "#b7e445"
+    );
+
+    const targetChannel =
+      (levelSettings.Level_Up?.Channel &&
+        message.guild.channels.cache.get(levelSettings.Level_Up.Channel)) ||
+      message.channel;
+
+    await targetChannel.send({ embeds: [embed] }).catch(() => {});
+
+    const rolesList = levelSettings.Level_Up?.Roles || [];
+    const rewardIndex = rolesList.findIndex(
+      (r) => parseInt(r.Level, 10) === nextLevel
+    );
+
+    if (rewardIndex !== -1 && message.member) {
+      const reward = rolesList[rewardIndex];
+
+      if (reward.ID) {
+        await message.member.roles.add(reward.ID).catch(() => {});
       }
-      const reward = levelSettings.Level_Up.Roles.find(
-        ({ Level: l }) => l == level + 1
-      );
-      if (reward) {
-        message.member.roles.add(reward.Role).catch(() => {});
-        if (reward.id > 0) {
-          let removeReward = levelSettings.Level_Up.Roles.find(
-            ({ ID: i }) => i == parseInt(reward.id - 1)
-          );
-          message.member.roles.remove(removeReward.Role);
+
+      if (rewardIndex > 0) {
+        const previousReward = rolesList[rewardIndex - 1];
+        if (previousReward?.ID && previousReward.ID !== reward.ID) {
+          await message.member.roles.remove(previousReward.ID).catch(() => {});
         }
       }
-    } else {
-      if (!message.author.bot) {
-        await db.add(`xp_${message.guild.id}_${message.author.id}`, xpGive);
-      }
     }
+  } else {
+    await db.add(xpKey, xpGive);
   }
 };
 
