@@ -109,22 +109,22 @@ Leveling:
   Level_Up:
     Channel: ""
     Roles:
-      - ID: ""
+      - ID: "1578932316716138557"
         Level: 3
         Role: "Regular"
-      - ID: ""
+      - ID: "1578932674058395688"
         Level: 6
         Role: "Active"
-      - ID: ""
+      - ID: "1578933394677440703"
         Level: 10
         Role: "Supporter"
-      - ID: ""
+      - ID: "1578933510859657317"
         Level: 15
         Role: "Loyal"
-      - ID: ""
+      - ID: "1578933743681413230"
         Level: 20
         Role: "Veteran"
-      - ID: ""
+      - ID: "1578933905514299432"
         Level: 25
         Role: "OG Havanna"
     Rank_Card:
