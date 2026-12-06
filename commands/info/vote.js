@@ -12,25 +12,25 @@ module.exports = {
 };
 
 module.exports.run = async (client, message, args) => {
-  const drButton = new ButtonBuilder()
+  const hmcButton = new ButtonBuilder()
     .setEmoji("<:HavannaMC:1578892329681555529>")
     .setURL("https://minecraft-mp.com/server/295045/vote/")
     .setLabel("Vote for HavannaMC")
     .setStyle(ButtonStyle.Link);
 
-  let row = new ActionRowBuilder().addComponents([drButton, hogButton]);
+  const row = new ActionRowBuilder().addComponents(hmcButton);
 
   message.reply({ components: [row] });
 };
 
 module.exports.slashRun = async (client, interaction) => {
-  const drButton = new ButtonBuilder()
+  const hmcButton = new ButtonBuilder()
     .setEmoji("<:HavannaMC:1578892329681555529>")
     .setURL("https://minecraft-mp.com/server/295045/vote/")
     .setLabel("Vote for HavannaMC")
     .setStyle(ButtonStyle.Link);
 
-  let row = new ActionRowBuilder().addComponents([drButton, hogButton]);
+  const row = new ActionRowBuilder().addComponents(hmcButton);
 
   interaction.reply({ components: [row] });
 };
