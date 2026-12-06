@@ -14,7 +14,7 @@ module.exports = {
 module.exports.run = async (client, message, args) => {
   const hmcButton = new ButtonBuilder()
     .setEmoji("<:HavannaMC:1578892329681555529>")
-    .setURL("https://minecraft-mp.com/server/295045/vote/")
+    .setURL("https://minecraft-mp.com/server-s367578/")
     .setLabel("Vote for HavannaMC")
     .setStyle(ButtonStyle.Link);
 
@@ -26,7 +26,7 @@ module.exports.run = async (client, message, args) => {
 module.exports.slashRun = async (client, interaction) => {
   const hmcButton = new ButtonBuilder()
     .setEmoji("<:HavannaMC:1578892329681555529>")
-    .setURL("https://minecraft-mp.com/server/295045/vote/")
+    .setURL("https://minecraft-mp.com/server-s367578")
     .setLabel("Vote for HavannaMC")
     .setStyle(ButtonStyle.Link);
 
